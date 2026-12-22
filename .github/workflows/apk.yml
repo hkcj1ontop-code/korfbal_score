@@ -17,7 +17,7 @@ jobs:
           java-version: "8"
       - uses: actions/setup-node@v4
         with:
-          node-version: "16"
+          node-version: "12"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "6.9.4"

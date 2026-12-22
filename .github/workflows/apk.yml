@@ -25,10 +25,14 @@ jobs:
         run: mkdir -p ~/.android && cp korfbal-app/debug.keystore ~/.android/debug.keystore
       - run: npm install -g cordova@9
       - run: cordova telemetry off
-      - run: cordova platform add android@8.1.0
+            - run: cordova platform add android@8.1.0
         working-directory: korfbal-app
       - name: Onderdelen herstellen
         run: npm install --save-dev cordova-android@8.1.0 q
+        working-directory: korfbal-app
+      - name: Downloadplekken aanvullen
+        run: |
+          find platforms/android -name '*.gradle' -exec sed -i 's#jcenter()#mavenCentral(); maven { url "https://plugins.gradle.org/m2/" }; jcenter()#g' {} +
         working-directory: korfbal-app
       - run: cordova build android
         working-directory: korfbal-app

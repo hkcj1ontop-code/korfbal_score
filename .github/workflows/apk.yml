@@ -33,6 +33,7 @@ jobs:
       - name: Downloadplekken aanvullen
         run: |
           find platforms/android -name '*.gradle' -exec sed -i 's#jcenter()#mavenCentral(); maven { url "https://plugins.gradle.org/m2/" }; jcenter()#g' {} +
+          sed -i -e '/com\.jfrog/d' -e '/^ *bintray *{/,$d' platforms/android/CordovaLib/build.gradle
         working-directory: korfbal-app
       - run: cordova build android
         working-directory: korfbal-app

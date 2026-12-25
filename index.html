@@ -109,12 +109,16 @@ var M=Math.max(a[N],b[N],1),W=300,H=80,L=8,R=26,T=10,B=10;
 function X(i){return L+(W-L-R)*i/N}function Y(v){return H-B-(H-B-T)*v/M}
 function pl(r){return r.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1)}).join(' ')}
 return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-height:110px"><line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#d3dde5"/><polyline points="'+pl(b)+'" fill="none" stroke="#5d7184" stroke-width="3"/><polyline points="'+pl(a)+'" fill="none" stroke="#f26b1d" stroke-width="3.5"/><text x="'+(W-R+5)+'" y="'+(Y(a[N])+4)+'" fill="#f26b1d" font-size="12" font-weight="bold">'+a[N]+'</text><text x="'+(W-R+5)+'" y="'+(Y(b[N])+(a[N]===b[N]?16:4))+'" fill="#5d7184" font-size="12" font-weight="bold">'+b[N]+'</text></svg><div class="sm">Oranje: HKC J1 \u00b7 Grijs: '+esc(opp)+'</div>'}
-function speeltijd(m){var b=m.bs,kop='<div class="card"><div class="ct">Gespeelde minuten</div>';
-if(!b)return kop+'<div class="sm">Start de klok om minuten bij te houden</div></div>';
-var eind=m.e!=null?m.e:2*K.len,tot={},van={};P.forEach(function(p){tot[p.n]=0});
+function minuten(m){var b=m.bs,eind=m.e!=null?m.e:2*K.len,tot={},van={};if(!b)return tot;
 b.a.concat(b.v).forEach(function(n){van[n]=0;tot[n]=0});
 (m.ws||[]).forEach(function(w){var t=Math.max(0,(w.mn||1)-1);if(w.u&&van[w.u]!=null){tot[w.u]+=Math.max(0,t-van[w.u]);delete van[w.u]}if(w.i&&van[w.i]==null){van[w.i]=t;tot[w.i]=tot[w.i]||0}});
-for(var n in van)tot[n]+=Math.max(0,eind-van[n]);
+for(var n in van)tot[n]+=Math.max(0,eind-van[n]);return tot}
+function seizoen(){var tot={},aantal={},n=0;W.forEach(function(m){if(!m.bs)return;n++;var t=minuten(m);for(var k in t){tot[k]=(tot[k]||0)+t[k];if(t[k])aantal[k]=(aantal[k]||0)+1}});
+var h=Object.keys(tot).sort(function(x,y){return tot[y]-tot[x]}).map(function(k){return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #ddd"><span>'+esc(k)+' ('+(aantal[k]||0)+'x)</span><b>'+tot[k]+"'</b></div>"}).join("");
+return '<div class="card"><div class="ct">Gespeelde minuten dit seizoen</div>'+(h||'<div class="sm">Nog geen wedstrijd met minuten opgeslagen</div>')+(n&&n<W.length?'<div class="sm">'+(W.length-n)+' wedstrijd(en) zonder klok niet meegeteld.</div>':'')+'</div>'}
+function speeltijd(m){var b=m.bs,kop='<div class="card"><div class="ct">Gespeelde minuten</div>';
+if(!b)return kop+'<div class="sm">Start de klok om minuten bij te houden</div></div>';
+var tot=minuten(m);P.forEach(function(p){tot[p.n]=tot[p.n]||0});
 return kop+Object.keys(tot).sort(function(x,y){return tot[y]-tot[x]}).map(function(n){return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #ddd"><span>'+esc(n)+'</span><b>'+tot[n]+"'</b></div>"}).join("")+'</div>'}
 function gespeeld(){var m=minuut();if(!m)return 0;return K.f===1||K.f>2?m:m-1}
 function ovHtml(G,T,Q,M){var U=Q.t,d=G-Q.g,msg=!(T+U)?"Nog geen schoten":d>0?"Voorsprong van "+d:d<0?"Achterstand van "+(-d):"Gelijkspel";
@@ -195,7 +199,7 @@ function hist(){if(!W.length)return '<div class="sm" style="padding:20px;text-al
 var tot={},h="",i;for(i=W.length-1;i>=0;i--){var m=W[i],d=new Date(m.d),a=0,b=0;m.s.forEach(function(x){var g=x.r==="g"?1:0;if(x.p==="opp"){b+=g;return}a+=g;var q=tot[x.p]||(tot[x.p]={n:m.n[x.p]||"?",g:0,t:0,w:{}});q.g+=g;q.t++;q.w[i]=1});
 h+='<div class="card"><button data-a="o" data-i="'+i+'" style="display:block;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit"><div class="sm">'+d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear()+'</div><div class="ct">HKC J1 '+a+' \u2013 '+b+' '+esc(m.o)+'</div><div class="sm">Tik om alles te bekijken \u203a</div></button><button class="link" data-a="x" data-i="'+i+'">'+(armed==="w"+i?"Zeker weten?":"Verwijder wedstrijd")+'</button></div>'}
 var s='';Object.keys(tot).map(function(k){return tot[k]}).sort(function(x,y){return y.g-x.g}).forEach(function(q){s+=pbar(q.n+" ("+Object.keys(q.w).length+"x)",q.g,q.t,"#f26b1d")});
-return '<button class="ab" style="width:100%;margin:10px 0 0" data-a="e">Exporteer naar Excel</button><div class="card"><div class="ct">Seizoen per speler</div>'+s+'</div>'+h}
+return '<button class="ab" style="width:100%;margin:10px 0 0" data-a="e">Exporteer naar Excel</button><div class="card"><div class="ct">Seizoen per speler</div>'+s+'</div>'+seizoen()+h}
 var KL=["#f26b1d","#222"],kl=0,CL=[],cur=null;
 function draw(){var c=$("cv");if(!c.getContext)return;var s=Math.max(240,Math.min($("cb").clientWidth,window.innerHeight-200)),f=window.devicePixelRatio||1;
 c.style.width=c.style.height=s+"px";c.width=c.height=s*f;var g=c.getContext("2d");g.scale(s*f,s*f);

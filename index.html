@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Korfbal schoten</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+body{margin:0;background:#eef2f5;color:#12263a;font-family:Roboto,Arial,sans-serif;font-size:16px;padding-top:100px;padding-bottom:84px}
+*{box-sizing:border-box}
+#hd{position:fixed;top:0;left:0;right:0;height:100px;background:#12263a;color:#eef2f5;border-bottom:4px solid #f26b1d;display:flex;align-items:center;padding:0 12px;z-index:5}
+.sd{flex:1;text-align:center;overflow:hidden}.lb{font-size:16px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl{font-size:52px;font-weight:bold;line-height:1.05}.sh{font-size:13px;opacity:.8}.ds{font-size:34px;opacity:.5;padding:0 6px}.lead{color:#f26b1d}
+#wrap{max-width:640px;margin:0 auto;padding:0 10px}
+#tabs{display:flex;margin-top:10px;background:#e3e9ee;border-radius:8px;padding:4px}
+#tabs button{flex:1;padding:12px 2px;background:none;font-size:15px;color:#5d7184}
+#tabs button.on{background:#fff;color:#12263a;font-weight:bold}
+.stl{display:flex;align-items:center;justify-content:space-between;padding:8px 2px;font-size:13px;color:#5d7184}
+button{font-family:inherit;font-size:inherit;border:0;border-radius:6px;cursor:pointer}
+.mb{border:2px solid #5d7184;background:none;color:#12263a;padding:6px 12px;font-size:15px}.mb.on{background:#fff;font-weight:bold}#cb{margin-top:12px}
+.r{display:flex;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid #d3dde5;border-radius:6px;padding:6px;margin-bottom:8px}
+.who{flex:1;min-width:0;background:none;text-align:left;color:#12263a;padding:4px 6px;min-height:60px}
+.nm{font-size:21px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sm{font-size:14px;color:#5d7184}
+.b{width:84px;height:60px;margin-left:8px;font-size:22px;font-weight:bold}
+.g{background:#1c8a57;color:#fff}.m{background:#e3e9ee;color:#12263a}
+.sel{outline:3px solid #f26b1d}.opp{border-left:6px solid #f26b1d;margin-top:10px}
+.zh{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 8px;font-size:20px;font-weight:bold}
+.zb{background:#f26b1d;color:#1a0a00;padding:8px 12px;font-size:15px;font-weight:normal}
+.tw{display:inline-block;position:relative;vertical-align:top}
+.tile{display:block;width:76px;height:76px;margin:0 8px 8px 0;background:#fff;border:1px solid #d3dde5;color:#12263a;padding:4px;overflow:hidden}
+.tn{display:block;font-size:17px;font-weight:bold;line-height:1.1;max-height:38px;overflow:hidden}.ts{display:block;font-size:13px;color:#5d7184;margin-top:4px}
+.x{position:absolute;top:2px;right:10px;background:#c0392b;color:#fff;font-size:12px;padding:4px 6px}
+.link{background:none;color:#c0392b;text-decoration:underline;font-size:14px;padding:8px 4px}
+.pn{background:#fff;border:1px solid #d3dde5;border-radius:6px;padding:10px;margin-bottom:10px}
+.pn input[type=text]{width:58%;padding:10px;font-size:16px;border:2px solid #d3dde5;border-radius:6px}
+.ab{background:#f26b1d;color:#1a0a00;padding:11px 14px;margin-left:6px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #d3dde5;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#bar button{background:#12263a;color:#fff;padding:0 18px;height:48px}
+#wp{margin-top:24px}#rs{width:100%;background:none;border:2px solid #c0392b;color:#c0392b;padding:14px;font-size:16px}#rs.arm{background:#c0392b;color:#fff}
+.hero{background:#12263a;color:#fff;border-radius:8px;padding:14px;text-align:center;margin-top:10px}
+.hn{display:flex;justify-content:space-between;font-weight:bold;font-size:20px}.hb{font-size:72px;font-weight:bold;line-height:1.1}
+.card{background:#fff;border:1px solid #d3dde5;border-radius:8px;padding:14px;margin-top:12px}.ct{font-weight:bold;font-size:20px;margin-bottom:10px}
+.pb{margin-bottom:12px}.pl{display:flex;justify-content:space-between;margin-bottom:4px}
+.tr{height:12px;background:#e3e9ee;border-radius:6px;overflow:hidden}.tr i{display:block;height:100%}
+.hl{display:flex}.hl>div{flex:1;padding-right:8px}.hv{font-size:24px;font-weight:bold}
+#kl{text-align:center}#kt{font-size:34px;font-weight:bold;line-height:1.1}#ks{width:50%;background:#1c8a57;color:#fff;padding:10px;font-size:18px;font-weight:bold}#ks.on{background:#f26b1d}#kr{margin-left:8px}#kl select{font-size:16px;padding:4px}
+</style></head><body>
+<div id="hd"><div class="sd"><div class="lb">HKC J1</div><div class="gl" id="gw">0</div><div class="sh" id="sw"></div></div><div class="ds">-</div><div class="sd"><div class="lb" id="ol"></div><div class="gl" id="go">0</div><div class="sh" id="so"></div></div></div>
+<div id="wrap">
+<div id="tabs"><button id="t1" class="on">Bijhouden</button><button id="t2">Overzicht</button><button id="t3">Wedstrijden</button><button id="t4">Coachbord</button><button id="t5">Live</button></div>
+<div class="stl"><span id="st">Werkt zonder internet. Cijfers staan op dit toestel.</span><button class="mb" id="mg">Spelers</button></div>
+<div class="pn" id="pn" style="display:none"><input type="text" id="in" placeholder="Naam speler" maxlength="30"><button class="ab" id="add">Toevoegen</button>
+<div style="margin-top:8px"><input type="text" id="on" placeholder="Naam tegenstander" maxlength="30"><button class="ab" id="onb">Hernoemen</button></div>
+<div style="margin-top:8px"><input type="text" id="cz" placeholder="Zoek KNKV-club of plaats"><div id="cl"></div></div>
+<label style="display:block;margin-top:10px"><input type="checkbox" id="au"> Aanval en verdediging wisselen na elke 2 doelpunten</label></div>
+<div class="card" id="kl" style="margin:0 0 10px"><div class="sm" id="kf"></div><div id="kt"></div><button id="ks">Start</button><button class="mb" id="kr">Klok reset</button><div class="sm" style="margin-top:8px">Helft <select id="kh"></select> min · rust 5 min</div></div>
+<div id="list"></div>
+<div class="card" id="lc" style="display:none;margin:10px 0"><div class="ct">Live meekijken</div>
+<button class="ab" id="lb" style="width:100%;margin:0 0 12px"></button>
+<div id="lsl"><div class="sm" id="lpt"></div><input id="lp" type="password" style="width:100%;box-sizing:border-box;padding:10px;margin:4px 0"><button class="ab" id="lpb" style="width:100%">Instellingen openen</button></div>
+<div id="lin" style="display:none">
+<input id="lu" placeholder="Database-adres (https://...)" style="width:100%;box-sizing:border-box;padding:10px;margin:4px 0">
+<input id="lk" type="password" placeholder="Geheime sleutel" style="width:100%;box-sizing:border-box;padding:10px;margin:4px 0">
+<label style="display:block;margin:8px 0"><input type="checkbox" id="ln"> Voornamen tonen</label>
+<div class="sm" id="lco" style="margin-top:6px;word-break:break-all"></div><button class="mb" id="ld">Vergrendelen</button></div><div class="sm" id="ls" style="margin-top:6px"></div></div><div id="ov" style="display:none"></div>
+<div id="hs" style="display:none"></div>
+<div id="cb" style="display:none;text-align:center">
+<div style="margin-bottom:8px"><button class="mb" id="k0">Aanval</button> <button class="mb" id="k1">Verdediging</button> <button class="mb" id="ku">Ongedaan</button> <button class="mb" id="kw">Wis alles</button></div>
+<canvas id="cv" style="background:#fff;border-radius:8px;touch-action:none"></canvas></div>
+<div id="wp"><button id="sv" class="ab" style="width:100%;margin:0 0 10px">Wedstrijd opslaan</button><button id="rs">Alle schoten en doelpunten wissen</button></div>
+</div>
+<div id="bar"><div id="last">Nog niets getikt</div><button id="undo">Ongedaan</button></div>
+<script src="cordova.js"></script>
+<script>
+var mi=0,W=[],KEY="korfbal-kitkat",P=[],S=[],opp="Tegenstander",auto=true,sel=null,view="play",manage=false,armed=null,rs=false,rt;
+function $(i){return document.getElementById(i)}
+var C="Achilles,Almelo;Achilles,Den Haag;ACKC,Almkerk;Activitas,Maurik;ADO,'s-Gravendeel;ADOS,Hoorn;AKC,Almelo;Aladna,Aalten;Albatros,Zwijndrecht;ALO,Den Haag;Altijd Kwiek,De Veenhoop;Altior,Heeswijk-Dinther;Amicitia,Vriezenveen;Amsterdam;Animo,Geldermalsen;Antilopen,Leusden;Apeldoorn;Apollo,Heerhugowaard;Arcades,Neerkant;Arena,Rhenen;Argo,Bedum;Astrantia,Middelaar;ASVD,Dronten;Atlantis,Mijdrecht;Atlas,Ritthem;Attila,Eindhoven;Aurora,Haarlem;Avanti,Pijnacker;Avereest,Dedemsvaart;AVO,Assen;AWDTV,Amsterdam;BEP,Purmerend;BIO,Veldhoven;BKC,Breskens;Bladella,Bladel;Blauw Wit,Goes;Blauw Zwart,Wierden;Blauw-Wit,Amsterdam;BMC,Berlicum;Boelenslaan;Celeritas,Alkmaar;Centrum,De Krim;Club Brothers,Groningen;Conventus,Zwijndrecht;Corridor,Son en Breugel;CSL,Britsum;d'Ommerdieck,Nieuwleusen;DAKOS,Someren;Dalto,Driebergen;DAW Schaijk,Schaijk;DDW,Hooge Mierde;De Corvers,Hilversum;De Eemvogels,Soest;De Granaet,Dokkum;De Hazenkamp,Nijmegen;De Hippo's,Maastricht;De Hoeve;De Horst,Groesbeek;De Issel,Ulft;De Korfrakkers,Erp;De Lege Geaën,Sibrandabuorren;De Meervogels,Zoetermeer;De Meeuwen,Putten;De Parabool,Groningen;De Peelkorf,Ysselsteyn;De Pein,Opeinde;De Vinken,Vinkeveen;De Wâlden,Oentsjerk;De Waterpoort,Sneek;Débaldérin,Wageningen;DeetosSnel,Dordrecht;Deinum;DES,Delft;DES,Vierlingsbeek;Devinco,Deventer;Diderna,Dieren;Die Haghe,Den Haag;Dijkvogels,Maasdijk;Dindoa,Ermelo;Diosa,Balgoij;DKB,Best;DKOD,Renkum;DKV,IJmuiden;DKV Victoria,Diemen;DLKV,Didam;DOS,Westbroek;DOS '46,Nijeveen;DOS Kampen,Kampen;DOS-WK,Enschede;DOT,Oss;DOT,Vlierden;DOW,Eastermar;Drachten;DSC,Eindhoven;DSO,Alkmaar;DSO,Klundert;DSV,Diessen;DTG,Wijckel;DTL,Hantum;DTS,Enkhuizen;DTS,Surhuizum;Duko,Duiven;Dunas,Den Haag;DVO,Bennekom;DVS '69,Hendrik-Ido-Ambacht;DWA,Winsum;DWS,Kootwijkerbroek;Eendracht '30,Mook;EFC '58,Ermelo;EKC 2000,Emmen;EKCA,Arnhem;EKVA,Almere;Elburg;Elko,Elim;Erasmus,Rotterdam;ESDO,Kockengen;Eureka,Rotterdam;Exakwa,Lelystad;Excelsior,Delft;Eyckelkorf,Bergeijk;Eymerick,Heeze;Fiducia,Vleuten;Fiks,Oegstgeest;Flamingo's,Buitenpost;Flamingo's,Mariahout;Flash,Den Dungen;Fluks,Noordwijk;Focus,Etten-Leur;Fortis,Oost-Souburg;Fortissimo,IJsselstein;Fortuna,Delft;Forward,Steggerda;FSC,Knegsel;Furore,Assendelft;Gazelle,Limbricht;Gemini,Gouda;GG,Wormer;GKV,Den Haag;GKV,Gorinchem;Good Luck,Middelharnis;Goorecht,Hoogezand;Groen Zwart,Borne;Haarlem;Harich;Harkema;HBC,Beverwijk;Hebbes,Utrecht;Heerenveen;Helios,Castricum;Hellas '63,Nunspeet;Hemur Enge,Amerongen;Het Bosch,Lexmond;Heumen;HHCombi,Hooghalen;HHV,Hollandscheveld;Hilversum;HKC,Hardinxveld;HKC,Hengelo;HKC,Utrecht;HKV,Den Haag;Hoogkerk,Groningen;Huizen;IFC '25,Kollum;IJsselvogels,Moordrecht;In Fundo,Emmeloord;It Fean,Surhuisterveen;JES,Venhorst;Joure;Juliana,Oud Gastel;Juventa,Hardenberg;KCC,Capelle a/d IJssel;KCD,Doorn;KCR,Ridderkerk;Keep Fit '70,Roosendaal;Kesteren;KIA,Koekange;Kinderdijk,Alblasserdam;Kinea,De Knipe;KIOS,Nieuw-Vennep;KIOS,Ruinerwold;KIOS '45,Sibculo;Kleine Sluis,Anna Paulowna;Klick '15,Wilbertoord;Klimop,Asten;KOAG,Krimpen a/d IJssel;Korbatjo,Oud-Beijerland;Korbis,Waddinxveen;Koru,Uffelte;Korvesta,Coevorden;Korwi,Winschoten;Koveni,Nieuwegein;Kraanvogels,Soerendonk;KVA,Amstelveen;KVC,Hapert;KVK,Kapelle;KVS,Den Haag;KVS '17,Schijndel;KVW '22,Leek;KVZ,Zutphen;KVZ '23,Zaandam;KZ,Koog aan de Zaan;KZ Danaïden,Leiden;LDODK,Gorredijk;Leeuwarden;Lemmer;Leonidas,Noordwolde;Lintjo,Oldeberkoop;Lottum;Luctor,Terneuzen;Luno,Linschoten;LYNX,Den Haag;Maassluis;Maastricht;Madjoe,Rijnsburg;Mariarade,Hoensbroek;Meko '74,Meppel;Melderslo;Melmac,Tilburg;Mélynas,Brummen;Merselo;Merwede,Sliedrecht;MIA,Amersfoort;Mid-Fryslân,Reduzum;Midako,Mierlo;Midlandia,Bunnik;MIK,Amsterdam;Miko '76,Mill;Millingen;MKV,Milheeze;MN en W,Hijum;Moedig Voorwaarts,Wapserveen;MOSA '14,Oijen;Movado,Dordrecht;Nas,Beuningen;Nexus,Schiedam;Nic.,Groningen;Niek,Pesse;Nieuwerkerk;Nijmegen;Nijnsel,Sint-Oedenrode;Nikantes,Hoogvliet;NIO,Rotterdam;NKC,Marum;NKC '51,Nijverdal;NKV,Nuenen;Noordenveld,Roden;Nova,Bilthoven;Noveas,Steenwijk;NQL,Burdaard;NRC '22,Enschede;ODC,Heusden;ODIK,Barneveld;ODO,Maasland;OEC,Helmond;Oerterp,Ureterp;OJC '98,Berkel-Enschot;OKO,Opende;OKV,Oostzaan;Olland,Sint-Oedenrode;Olympia,Spijkenisse;Olympia,Twijzel;Olympia '22,Borculo;Olympus '58,Doetinchem;ONA,Overasselt;Onder Ons,Oosterbeek;ONDO,Middelburg;ONDO,'s-Gravenzande;Ons Clubje,Enschede;Oost-Arnhem,Arnhem;Oosterkwartier,Haarlem;Oranje Nassau,Amstelveen;Oranje Wit,Dordrecht;Oranje Wit,Leunen;Oranje Zwart,Westmaas;Oranje Zwart,Zwolle;OVVO,Maarssen;Oxalis,Hegelsom;OZC,Rotterdam;Paal Centraal,Delft;Pallas '08,Leeuwarden;Pernix,Leiden;Phenix '72,Goor;Phoenix,Zoetermeer;PKC,Papendrecht;Playing Girls,Niftrik;Prinses Irene,Nistelrode;PSV,Eindhoven;Purmer,Purmerend;Quick '21,Oudega;Quick Up,Sint Agatha;Rapid,Haarlem;RDZ,Zeist;Ready '60,Roermond;Reehorst '45,Ede;Reeuwijk;Refleks,Rijswijk;Reflex,Woerden;Regio '72,Vaassen;Revival,Terschuur;Rheko,Rheden;Ritola,Zuidlaren;Rivalen,Doesburg;Roda,Westzaan;Roda '70,Delfzijl;ROG,Groningen;Rohda,Amsterdam;Roka,Beesel;Rood-Wit,Wezep;Rooi,Sint-Oedenrode;Roreko,de Wijk;Rosolo,Reusel;Rust Roest,Eindhoven;RWA,Poortugaal;Samen Een,Giethoorn;Scheldevogels,Bergen op Zoom;SCMH,Veghel;SCO,Oldeholtpade;SDO,Hillegom;SDO,Kamerik;SDO,Schoonoord;SDO,Veldhoven;SDO,Westerhaar;Seolto,Vlissingen;SEV,Zelhem;SGV,Culemborg;SIM,Haskerdijken;SIOS,Wolvega;SIOS '61,Velp;SKF,Veenendaal;SkunK,Nijmegen;SKV,Sleeuwijk;Soesterkwartier,Amersfoort;Spannum;Sparta,Nijkerk;Sparta,Zevenhuizen;Sparta,Zwolle;Spes,Milsbeek;Spirit,Voorthuizen;Spoordonkse Girls,Oirschot;Sportclub Loosbroek,Loosbroek;Sporting Andijk,Andijk;Sporting Badhoevedorp,Badhoevedorp;Sporting Delta,Dordrecht;Sporting Trigon,Leiden;Sporting West,Amsterdam;Sportiva,Riethoven;Springfield,Hoeven;Stadskanaal '74,Stadskanaal;Stip,Rosmalen;Stormvogels,Luyksgestel;Stormvogels,Uitgeest;Stormvogels,Westkapelle;SVO,Ooij;SVOC '01,Oirlo;Swift,Amsterdam;Swift,Middelburg;Swift,Velden;Synergo,Utrecht;'t Capproen,Hellevoetsluis;Telstar,Hoevelaken;Tempo,Alphen a/d Rijn;Ten Donck,Ridderkerk;Terda,Breda;TFS,Drachtstercompagnie;Thor,Harmelen;Thrianta,Hoogeveen;Tiel '72,Tiel;Tilburg;Tjoba,'s-Heer Hendrikskinderen;TOG,Overlangel;TOGO,Goes;TOP,Arnemuiden;TOP,Sassenheim;TOP,Vroomshoop;Tovido,Esch;Trekvogels,Rotterdam;Triade,Nieuwpoort;Triaz,Amsterdam;Tuldania,Esbeek;Tweemaal Zes,Maartensdijk;Twist,Vlaardingen;Udiros,Nieuwehorne;Unitas,Harderwijk;United,Wanssum;Vakgericht,Enschede;Valto,De Lier;VDDO,Haule;VDS '25,Hernen;Veenwouden,Feanwâlden;Vefo,Veeningen;Velocitas,Leiderdorp;Velox Nuland,Nuland;Ventura Sport,Strijen;VEO,Den Haag;Vessem;Vesta '19,Demen;VICI 04,Swolgen;Victum,Houten;VIDO,Wieringerwerf;Viking,Wijk bij Duurstede;VIKO,Vianen;VIOS,Ottersum;Vitesse,Barendrecht;Vitesse,Beilen;Vlug & Vaardig,Amsterdam;Vlug & Vaardig,Garyp;VMS '21,Schijndel;Vogel;Volharding,Yerseke;Voltreffers,Oosterhout;Vriendenschaar,Bodegraven;Vriendenschaar,Hardinxveld;VZOD,Kudelstaart;Wageningen;Wees Kwiek,Nuis;Weidevogels,Bleiswijk;Wesstar,Westervoort;Westergo,Bolsward;Wêz Handich,Rottevalle;Wêz Warber en Fluch,Hempens;WIK '34,Damwâld;WIKO,Winterswijk;Winty,Wintelre;WION,Rotterdam;Wit-Blauw,Kampen;WKS,Weststellingwerf;Wolderwijd,Zeewolde;Wordt Kwiek,Jubbega;Woudenberg;WSS,Oude Pekela;WWC,Wiuwert;WWSV,Wijdewormer;Zaamslag;Zetten;ZIGO,Tilburg;ZKC '19,Zuidwolde;ZKV,Zuidland;Zuid '27,Rotterdam;Zunobri,Zuidhorn;Zwaluwen,Zevenaar;Zwart Wit,Delden".split(";").map(function(s){var a=s.split(",");return{n:a[0],w:a[1]||""}});
+function plat(t){return t.toLowerCase().replace(/[éê]/g,"e").replace(/â/g,"a").replace(/ï/g,"i")}
+function clubs(){var z=plat($("cz").value),h="",k=0,i;if(z)for(i=0;i<C.length&&k<12;i++)if(plat(C[i].n+" "+C[i].w).indexOf(z)>-1){k++;h+='<button class="mb" style="margin:6px 6px 0 0" data-a="c" data-i="'+i+'">'+esc(C[i].n+(C[i].w?" ("+C[i].w+")":""))+'</button>'}$("cl").innerHTML=z&&!k?'<div class="sm">Geen club gevonden</div>':h}
+
+var WS=[],BS=null;
+function basis(){if(BS||!P.length)return;function nm(z){return zone(z).map(function(p){return p.n})}BS={a:nm(1),v:nm(2)};save()}
+function opstelling(b){function r(t,l){return '<div style="padding:5px 0;border-bottom:1px solid #ddd"><b>'+t+':</b> '+(esc(l.join(", "))||"-")+'</div>'}
+return '<div class="card"><div class="ct">Basisopstelling</div>'+(b?r("Aanval",b.a)+r("Verdediging",b.v):'<div class="sm">Niet bijgehouden</div>')+'</div>'}
+function wissel(i,u){if(!helftNu()&&!S.length)return;var mn=minuut(),l=WS[WS.length-1];
+if(l&&l.mn===mn&&i&&u&&l.i===u&&l.u===i){WS.pop();return}WS.push({i:i,u:u,mn:mn})}
+function wissels(l){var h="";(l||[]).forEach(function(w){h+='<div style="padding:5px 0;border-bottom:1px solid #ddd">'+(w.mn?w.mn+"' &nbsp;":"")+(w.i?"<b>In:</b> "+esc(w.i)+" ":"")+(w.u?"<b>Uit:</b> "+esc(w.u):"")+'</div>'});
+return '<div class="card"><div class="ct">Wissels</div>'+(h||'<div class="sm">Geen wissels bijgehouden</div>')+'</div>'}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({p:P,s:S,o:opp,a:auto,w:W,ws:WS,bs:BS}))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o){P=o.p||[];W=o.w||[];S=o.s||[];WS=o.ws||[];BS=o.bs||null;opp=o.o||opp;auto=o.a!==false}}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pct(g,t){return t?Math.round(g/t*100)+"%":"-"}
+function st(id){var t=0,g=0;S.forEach(function(x){if(x.p===id){t++;if(x.r==="g")g++}});return{t:t,g:g}}
+function byId(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i]}
+function zone(z){return P.filter(function(p){return p.z===z})}
+function goals(){return S.filter(function(x){return x.r==="g"}).length}
+function flip(){P.forEach(function(p){if(p.z>0)p.z=3-p.z})}
+function say(t){$("st").innerHTML=t}
+function row(p){var q=st(p.id),i=p.id;
+return '<div class="r'+(sel===i?' sel':'')+'"><button class="who" data-a="s" data-i="'+i+'"><div class="nm">'+esc(p.n)+'</div><div class="sm"><b>'+q.g+'/'+q.t+'</b> \u00b7 '+pct(q.g,q.t)+'</div></button><button class="b g" data-a="g" data-i="'+i+'">Raak</button><button class="b m" data-a="m" data-i="'+i+'">Mis</button>'+
+(manage?'<div style="width:100%;text-align:right"><button class="link" data-a="d" data-i="'+i+'">'+(armed===i?'Zeker weten?':'Verwijder '+esc(p.n))+'</button></div>':'')+'</div>'}
+function tile(p){var q=st(p.id),i=p.id;
+return '<div class="tw"><button class="tile'+(sel===i?' sel':'')+'" data-a="s" data-i="'+i+'"><span class="tn">'+esc(p.n)+'</span><span class="ts">'+q.g+'/'+q.t+'</span></button>'+(manage?'<button class="x" data-a="d" data-i="'+i+'">'+(armed===i?'Zeker?':'X')+'</button>':'')+'</div>'}
+function oppRow(){var q=st("opp");return '<div class="r opp"><div class="who"><div class="nm">'+esc(opp)+'</div><div class="sm"><b>'+q.g+'/'+q.t+'</b> \u00b7 '+pct(q.g,q.t)+'</div></div><button class="b g" data-a="g" data-i="opp">Raak</button><button class="b m" data-a="m" data-i="opp">Mis</button></div>'}
+function sect(z,t){var ps=zone(z),sp=sel?byId(sel):null,b='';
+if(sp&&sp.z!==z)b='<button class="zb" data-a="z" data-z="'+z+'">Zet '+esc(sp.n)+' hier</button>';else if(!sp&&z===1)b='<button class="zb" data-a="v">Wissel vakken</button>';
+var body=z?ps.map(function(p){return row(p)}).join(''):ps.map(function(p){return tile(p)}).join('');
+return '<div class="zh"><span>'+t+(z?' \u00b7 '+ps.length+'/4':'')+'</span>'+b+'</div>'+(body||'<div class="sm">'+(z?'Leeg':'Niemand op de bank')+'</div>')}
+function pbar(l,g,t,c){return '<div class="pb"><div class="pl"><span>'+esc(l)+'</span><span>'+g+'/'+t+' \u00b7 '+pct(g,t)+'</span></div><div class="tr"><i style="width:'+(t?Math.round(g/t*100):0)+'%;background:'+c+'"></i></div></div>'}
+function chart(){var ev=S.filter(function(x){return x.r==="g"}),N=ev.length;if(!N)return '<div class="sm">Nog geen doelpunten</div>';
+var a=[0],b=[0];ev.forEach(function(x){var i=a.length-1;a.push(a[i]+(x.p==="opp"?0:1));b.push(b[i]+(x.p==="opp"?1:0))});
+var M=Math.max(a[N],b[N],1),W=300,H=80,L=8,R=26,T=10,B=10;
+function X(i){return L+(W-L-R)*i/N}function Y(v){return H-B-(H-B-T)*v/M}
+function pl(r){return r.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1)}).join(' ')}
+return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-height:110px"><line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#d3dde5"/><polyline points="'+pl(b)+'" fill="none" stroke="#5d7184" stroke-width="3"/><polyline points="'+pl(a)+'" fill="none" stroke="#f26b1d" stroke-width="3.5"/><text x="'+(W-R+5)+'" y="'+(Y(a[N])+4)+'" fill="#f26b1d" font-size="12" font-weight="bold">'+a[N]+'</text><text x="'+(W-R+5)+'" y="'+(Y(b[N])+(a[N]===b[N]?16:4))+'" fill="#5d7184" font-size="12" font-weight="bold">'+b[N]+'</text></svg><div class="sm">Oranje: HKC J1 \u00b7 Grijs: '+esc(opp)+'</div>'}
+function speeltijd(m){var b=m.bs,kop='<div class="card"><div class="ct">Gespeelde minuten</div>';
+if(!b)return kop+'<div class="sm">Start de klok om minuten bij te houden</div></div>';
+var eind=m.e!=null?m.e:2*K.len,tot={},van={};P.forEach(function(p){tot[p.n]=0});
+b.a.concat(b.v).forEach(function(n){van[n]=0;tot[n]=0});
+(m.ws||[]).forEach(function(w){var t=Math.max(0,(w.mn||1)-1);if(w.u&&van[w.u]!=null){tot[w.u]+=Math.max(0,t-van[w.u]);delete van[w.u]}if(w.i&&van[w.i]==null){van[w.i]=t;tot[w.i]=tot[w.i]||0}});
+for(var n in van)tot[n]+=Math.max(0,eind-van[n]);
+return kop+Object.keys(tot).sort(function(x,y){return tot[y]-tot[x]}).map(function(n){return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #ddd"><span>'+esc(n)+'</span><b>'+tot[n]+"'</b></div>"}).join("")+'</div>'}
+function gespeeld(){var m=minuut();if(!m)return 0;return K.f===1||K.f>2?m:m-1}
+function ovHtml(G,T,Q,M){var U=Q.t,d=G-Q.g,msg=!(T+U)?"Nog geen schoten":d>0?"Voorsprong van "+d:d<0?"Achterstand van "+(-d):"Gelijkspel";
+var top=null,most=null;P.forEach(function(p){var q=st(p.id);if(q.g>0&&(!top||q.g>top.g))top={n:p.n,g:q.g};if(q.t>0&&(!most||q.t>most.t))most={n:p.n,t:q.t}});
+return '<div class="hero"><div class="hn"><span>HKC J1</span><span>'+esc(opp)+'</span></div><div class="hb">'+G+' \u2013 '+Q.g+'</div><div>'+msg+'</div></div>'+
+scorers()+perHelft()+
+'<div class="card"><div class="ct">Verloop van de wedstrijd</div>'+chart()+'</div>'+
+speeltijd(M||{bs:BS,ws:WS,e:gespeeld()})+
+'<div class="card"><div class="ct">Schotpercentage</div>'+pbar("HKC J1",G,T,"#f26b1d")+pbar(opp,Q.g,U,"#5d7184")+'</div>'+
+'<div class="card"><div class="ct">Uitgelicht</div><div class="hl"><div><div class="hv">'+(top?esc(top.n):"-")+'</div><div class="sm">Topscorer'+(top?" \u00b7 "+top.g+" raak":"")+'</div></div><div><div class="hv">'+(most?esc(most.n):"-")+'</div><div class="sm">Meeste schoten'+(most?" \u00b7 "+most.t:"")+'</div></div></div></div>'}
+function render(){var G=0,T=0;P.forEach(function(p){var q=st(p.id);G+=q.g;T+=q.t});var Q=st("opp"),ov=view!=="play";
+$("gw").innerHTML=G;$("go").innerHTML=Q.g;$("gw").className="gl"+(G>Q.g?" lead":"");$("go").className="gl"+(Q.g>G?" lead":"");
+$("sw").innerHTML=G+"/"+T+" \u00b7 "+pct(G,T);$("so").innerHTML=Q.g+"/"+Q.t+" \u00b7 "+pct(Q.g,Q.t);$("ol").innerHTML=esc(opp);
+$("list").style.display=ov?"none":"block";$("kl").style.display=ov?"none":"block";$("lc").style.display=view==="live"?"block":"none";$("t5").className=view==="live"?"on":"";$("hs").style.display=view==="hist"||view==="match"?"block":"none";if(view==="hist")$("hs").innerHTML=hist();if(view==="match")$("hs").innerHTML=detail();
+$("ov").style.display=view==="over"?"block":"none";$("wp").style.display=ov?"none":"block";$("bar").style.display=ov?"none":"flex";
+$("mg").style.display=ov?"none":"";$("pn").style.display=(manage&&!ov)?"block":"none";$("mg").innerHTML=manage?"Klaar":"Spelers";
+$("t1").className=ov?"":"on";$("t2").className=view==="over"?"on":"";$("t3").className=view==="hist"||view==="match"?"on":"";$("au").checked=auto;
+$("t4").className=view==="board"?"on":"";$("cb").style.display=view==="board"?"block":"none";if(view==="board"){$("t1").className="";draw()}
+$("list").innerHTML=oppRow()+(P.length?sect(1,"Aanval")+sect(2,"Verdediging")+sect(0,"Bank"):'<div class="sm" style="padding:20px;text-align:center">Tik rechtsboven op Spelers om je team toe te voegen.</div>');
+var l=S[S.length-1],sp=sel?byId(sel):null,pl=l&&(l.p==="opp"?{n:opp}:byId(l.p));
+$("last").innerHTML=sp?"Wissel "+esc(sp.n)+": tik een speler of vak":(l&&pl?"Laatst: "+esc(pl.n)+" \u2013 "+(l.r==="g"?"raak":"mis"):"Nog niets getikt");
+$("undo").innerHTML=sp?"Annuleer":"Ongedaan";
+if(view==="over")$("ov").innerHTML=ovHtml(G,T,Q)}
+var KK="korfbal-klok2",K={f:0,left:0,end:0,len:30},krs=0,FN=["1e helft","Rust","2e helft","Afgelopen"];
+function cdv(a,args,ok,err){if(window.cordova&&cordova.exec)cordova.exec(ok||function(){},err||function(){},"KorfbalAutostart",a,args||[]);else if(err)err("Alleen in de app beschikbaar")}
+function duur(f){return(f===1?5:f===3?0:K.len)*60000}
+function kbew(){try{localStorage.setItem(KK,JSON.stringify(K))}catch(e){}}
+function kreset(){if(!S.length&&!WS.length){BS=null;save()}K.f=0;K.end=0;K.left=duur(0);kbew();cdv("aan",[false]);ktoon()}
+function ktoon(){var ms=K.end?Math.max(0,K.end-new Date().getTime()):K.left,s=Math.ceil(ms/1000),x=s%60;
+$("kt").innerHTML=Math.floor(s/60)+":"+(x<10?"0":"")+x;$("kf").innerHTML=FN[K.f];$("ks").innerHTML=K.end?"Pauze":"Start";$("ks").className=K.end?"on":""}
+function ktik(){if(K.end&&new Date().getTime()>=K.end){K.end=0;K.f++;K.left=duur(K.f);kbew();cdv("piep");cdv("aan",[false])}ktoon()}
+function kstart(){if(K.f>2)return;basis();var n=new Date().getTime();if(K.end){K.left=Math.max(0,K.end-n);K.end=0}else K.end=n+K.left;kbew();cdv("aan",[!!K.end]);ktoon()}
+function minuut(){if(!K.end&&K.f===0&&K.left===duur(0))return;var over=K.end?Math.max(0,K.end-new Date().getTime()):K.left;
+if(K.f===1)return K.len;if(K.f>2)return 2*K.len;return (K.f===2?K.len:0)+Math.min(K.len,Math.floor((duur(K.f)-over)/60000)+1)}
+function minv(x,first){return x.mn||Math.floor((x.t-first)/60000)+1}
+function helftNu(){if(!K.end&&K.f===0&&K.left===duur(0))return;return K.f>=2?2:1}
+function helft(x){return x.h||(x.mn?(x.mn>K.len?2:1):0)}
+function perHelft(){var r={},volg=["HKC"],onb=0;function cel(c){return c.t?c.g+"/"+c.t+" \u00b7 "+pct(c.g,c.t):"-"}
+function rij(k,n){if(!r[k]){r[k]={n:n,h:[{g:0,t:0},{g:0,t:0}]}}return r[k]}
+rij("HKC","HKC J1");rij("opp",esc(opp));
+S.forEach(function(x){var h=helft(x);if(!h){onb++;return}var ks=x.p==="opp"?["opp"]:["HKC",x.p];
+ks.forEach(function(k){var p=byId(k);var c=rij(k,p?esc(p.n):"?").h[h-1];c.t++;if(x.r==="g")c.g++;if(k!=="HKC"&&k!=="opp"&&volg.indexOf(k)<0)volg.push(k)})});
+volg.splice(1,0,"opp");
+return '<div class="card"><div class="ct">Schoten per helft</div><table style="width:100%;border-collapse:collapse;text-align:left"><tr><th></th><th>1e helft</th><th>2e helft</th></tr>'+volg.map(function(k){var q=r[k];return '<tr style="border-top:1px solid #ddd"><td style="padding:6px 0">'+q.n+'</td><td>'+cel(q.h[0])+'</td><td>'+cel(q.h[1])+'</td></tr>'}).join("")+'</table><div class="sm">Raak / schoten'+(onb?". "+onb+" schot(en) zonder klok niet meegeteld.":"")+'</div></div>'}
+function scorers(){var a=0,b=0,h="";S.forEach(function(x){if(x.r!=="g")return;var o=x.p==="opp",p=o?null:byId(x.p);if(o)b++;else a++;
+h+='<div style="display:flex;padding:6px 0;border-bottom:1px solid #ddd"><b style="width:48px">'+minv(x,S[0].t)+"'</b><span style=\"flex:1\">"+esc(o?opp:p?p.n:"?")+'</span><b>'+a+'-'+b+'</b></div>'});
+return '<div class="card"><div class="ct">Schotverloop</div>'+(h||'<div class="sm">Nog geen doelpunten</div>')+'</div>'}
+var LK="korfbal-live",L={u:"",k:"",n:false,aan:false},lvorig="",lbezig=false;
+function lstand(){var h=[],a=0,b=0;S.forEach(function(x){if(x.r!=="g")return;var o=x.p==="opp",p=o?null:byId(x.p);if(o)b++;else a++;
+h.push({m:minv(x,S[0].t),n:o?opp:(L.n&&p?p.n.split(" ")[0]:"HKC J1"),s:a+"-"+b})});
+var r={thuis:"HKC J1",uit:opp,a:a,b:b,doel:h,klok:{f:K.f,end:K.end,left:K.left,len:K.len}};
+function vn(n){return n?n.split(" ")[0]:""}
+if(L.n){var zn=function(z){return zone(z).map(function(p){return vn(p.n)})};r.nu={a:zn(1),v:zn(2)};if(BS)r.opst={a:BS.a.map(vn),v:BS.v.map(vn)};r.wis=WS.map(function(w){return{m:w.mn||0,i:vn(w.i),u:vn(w.u)}})}
+return r}
+function lzeg(t){$("ls").innerHTML=t}
+function lstuur(){if(!L.aan||lbezig)return;var st_=lstand(),j=JSON.stringify(st_);if(j===lvorig)return;
+var x=new XMLHttpRequest();lbezig=true;
+x.onloadend=function(){lbezig=false;if(x.status===200){lvorig=j;lzeg("Verstuurd om "+new Date().toTimeString().slice(0,5))}
+else lzeg(x.status===401?"Sleutel klopt niet of regels staan verkeerd":"Geen verbinding (code "+x.status+"), ik probeer het opnieuw")};
+try{x.open("POST",L.u.replace(/\s/g,"").replace(/\/+$/,"")+"/live/"+L.c+".json?x-http-method-override=PUT");x.setRequestHeader("Content-Type","text/plain");x.timeout=20000;x.ontimeout=function(){setTimeout(function(){lzeg("Geen antwoord binnen 20 seconden, ik probeer het opnieuw")},0)};x.send(JSON.stringify({sleutel:L.k,stand:st_}))}catch(e){lbezig=false;lzeg("Database-adres klopt niet")}}
+function datum(t){var d=new Date(t);return d.getDate()+"-"+(d.getMonth()+1)+"-"+d.getFullYear()}
+function bladen(lijst){lijst=lijst||W;var w=[["Datum","Tegenstander","HKC J1","Tegen","Schoten HKC","Percentage HKC"]],s=[["Speler","Wedstrijden","Raak","Schoten","Percentage"]],a=[["Datum","Tegenstander","Minuut","Speler","Resultaat","HKC J1","Tegen","Helft"]],tot={};
+lijst.forEach(function(m,i){var g=0,o=0,n=0;m.s.forEach(function(x){var r=x.r==="g"?1:0,nm=x.p==="opp"?m.o:m.n[x.p]||"?";
+if(x.p==="opp")o+=r;else{g+=r;n++;var q=tot[x.p]||(tot[x.p]={n:nm,g:0,t:0,w:{}});q.g+=r;q.t++;q.w[i]=1}
+a.push([datum(m.d),m.o,minv(x,m.s[0].t),nm,r?"raak":"mis",g,o,helft(x)||"?"])});
+w.push([datum(m.d),m.o,g,o,n,pct(g,n)])});
+Object.keys(tot).map(function(k){return tot[k]}).sort(function(x,y){return y.g-x.g}).forEach(function(q){s.push([q.n,Object.keys(q.w).length,q.g,q.t,pct(q.g,q.t)])});
+return[["Wedstrijden",w],["Spelers",s],["Schoten",a]]}
+function exporteer(m){var d=new Date(m?m.d:new Date().getTime()),n="korfbal-"+datum(d.getTime())+(m?"-"+m.o.replace(/[^A-Za-z0-9]+/g,"-"):"")+"-"+d.getHours()+"u"+d.getMinutes()+".xlsx";
+cdv("excel",[n,bladen(m?[m]:W)],function(pad){say("Excel-bestand opgeslagen: "+esc(pad))},function(f){say("Exporteren mislukt: "+esc(f))});window.scrollTo(0,0)}
+function detail(){var m=W[mi],oS=S,oP=P,oO=opp,G=0,T=0,a=0,b=0,rows="",t="",d=new Date(m.d);
+S=m.s;opp=m.o;P=Object.keys(m.n).map(function(k){return{id:k,n:m.n[k]}});
+P.forEach(function(p){var q=st(p.id);G+=q.g;T+=q.t;if(q.t)rows+=pbar(p.n,q.g,q.t,"#f26b1d")});
+S.forEach(function(x){if(x.r==="g"){if(x.p==="opp")b++;else a++}t+='<div style="padding:5px 0;border-bottom:1px solid #ddd">'+minv(x,S[0].t)+"' &nbsp;"+esc(x.p==="opp"?opp:m.n[x.p]||"?")+" \u2013 "+(x.r==="g"?"<b>raak "+a+"-"+b+"</b>":"mis")+'</div>'});
+var h='<button class="ab" style="width:100%;margin:0 0 10px" data-a="t">\u2190 Terug naar wedstrijden</button><button class="ab" style="width:100%;margin:0 0 10px" data-a="e1">Exporteer deze wedstrijd naar Excel</button><div class="sm">'+d.getDate()+"-"+(d.getMonth()+1)+"-"+d.getFullYear()+'</div>'+ovHtml(G,T,st("opp"),{bs:m.bs,ws:m.ws,e:m.e})+'<div class="card"><div class="ct">Per speler</div>'+rows+'</div>'+opstelling(m.bs)+wissels(m.ws)+'<div class="card"><div class="ct">Alle schoten (per minuut)</div>'+t+'</div>';
+S=oS;P=oP;opp=oO;return h}
+function hist(){if(!W.length)return '<div class="sm" style="padding:20px;text-align:center">Nog geen wedstrijden bewaard. Tik na afloop op Wedstrijd opslaan.</div>';
+var tot={},h="",i;for(i=W.length-1;i>=0;i--){var m=W[i],d=new Date(m.d),a=0,b=0;m.s.forEach(function(x){var g=x.r==="g"?1:0;if(x.p==="opp"){b+=g;return}a+=g;var q=tot[x.p]||(tot[x.p]={n:m.n[x.p]||"?",g:0,t:0,w:{}});q.g+=g;q.t++;q.w[i]=1});
+h+='<div class="card"><button data-a="o" data-i="'+i+'" style="display:block;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit"><div class="sm">'+d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear()+'</div><div class="ct">HKC J1 '+a+' \u2013 '+b+' '+esc(m.o)+'</div><div class="sm">Tik om alles te bekijken \u203a</div></button><button class="link" data-a="x" data-i="'+i+'">'+(armed==="w"+i?"Zeker weten?":"Verwijder wedstrijd")+'</button></div>'}
+var s='';Object.keys(tot).map(function(k){return tot[k]}).sort(function(x,y){return y.g-x.g}).forEach(function(q){s+=pbar(q.n+" ("+Object.keys(q.w).length+"x)",q.g,q.t,"#f26b1d")});
+return '<button class="ab" style="width:100%;margin:10px 0 0" data-a="e">Exporteer naar Excel</button><div class="card"><div class="ct">Seizoen per speler</div>'+s+'</div>'+h}
+var KL=["#f26b1d","#222"],kl=0,CL=[],cur=null;
+function draw(){var c=$("cv");if(!c.getContext)return;var s=Math.max(240,Math.min($("cb").clientWidth,window.innerHeight-200)),f=window.devicePixelRatio||1;
+c.style.width=c.style.height=s+"px";c.width=c.height=s*f;var g=c.getContext("2d");g.scale(s*f,s*f);
+function rondje(y,r,vol){g.beginPath();g.arc(.5,y,r,0,7);if(vol)g.fill();else g.stroke()}
+g.strokeStyle="#2a7d4f";g.lineWidth=.006;g.strokeRect(.02,.02,.96,.96);g.beginPath();g.arc(.5,.333,.12,Math.PI,2*Math.PI);g.arc(.5,.453,.12,0,Math.PI);g.closePath();g.stroke();rondje(.453,.12);rondje(.355,.022);
+g.lineCap=g.lineJoin="round";g.lineWidth=.01;CL.forEach(function(l){g.strokeStyle=KL[l.k];g.beginPath();g.moveTo(l.p[0][0],l.p[0][1]);l.p.forEach(function(q){g.lineTo(q[0]+.001,q[1])});g.stroke()});
+$("k0").className="mb"+(kl===0?" on":"");$("k1").className="mb"+(kl===1?" on":"");$("k0").style.borderBottom="4px solid "+KL[0];$("k1").style.borderBottom="4px solid "+KL[1]}
+function punt(e){var t=e.touches?e.touches[0]:e,c=$("cv").getBoundingClientRect();return[(t.clientX-c.left)/c.width,(t.clientY-c.top)/c.height]}
+function begin(e){e.preventDefault();cur={k:kl,p:[punt(e)]};CL.push(cur);draw()}
+function teken(e){if(!cur)return;e.preventDefault();cur.p.push(punt(e));draw()}
+function stop(){cur=null}
+$("cv").ontouchstart=$("cv").onmousedown=begin;$("cv").ontouchmove=$("cv").onmousemove=teken;$("cv").ontouchend=$("cv").ontouchcancel=$("cv").onmouseup=$("cv").onmouseleave=stop;
+function btn(el){while(el&&el!==document){if(el.tagName==="BUTTON")return el;el=el.parentNode}return null}
+document.onclick=function(e){var b=btn(e.target);if(!b)return;var a=b.getAttribute("data-a"),id=b.getAttribute("data-i"),z=+b.getAttribute("data-z"),bid=b.id;
+if(a==="g"||a==="m"){armed=null;var gn=goals();basis();S.push({p:id,r:a,t:new Date().getTime(),mn:minuut(),h:helftNu()});if(a==="g"&&auto&&(gn+1)%2===0){flip();say("Twee doelpunten: aanval en verdediging zijn gedraaid.")}}
+else if(a==="s"){armed=null;if(!sel)sel=id;else if(sel===id)sel=null;else{var pa=byId(sel),pb=byId(id);if(pa.z===pb.z)sel=id;else{if(!pa.z!==!pb.z){var inn=pa.z?pb:pa,uit=pa.z?pa:pb;wissel(inn.n,uit.n)}var t=pa.z;pa.z=pb.z;pb.z=t;sel=null}}}
+else if(a==="z"){if(z>0&&zone(z).length>=4){say("Dat vak is vol. Tik op een speler in dat vak om te wisselen.");return}var sp=byId(sel);if(!sp.z&&z)wissel(sp.n,"");else if(sp.z&&!z)wissel("",sp.n);sp.z=z;sel=null}
+else if(a==="v"){flip()}
+else if(a==="c"){var c=C[+id],dub=C.filter(function(x){return x.n===c.n}).length>1;opp=c.n+(dub?" ("+c.w+")":"");$("on").value=opp;$("cz").value="";$("cl").innerHTML=""}
+else if(a==="d"){if(armed===id){armed=null;if(sel===id)sel=null;P=P.filter(function(p){return p.id!==id});S=S.filter(function(x){return x.p!==id})}else armed=id}
+else if(bid==="undo"){if(sel)sel=null;else{var l=S[S.length-1];if(!l)return;var g2=goals();S.pop();if(l.r==="g"&&auto&&g2%2===0){flip();say("Doelpunt teruggedraaid: vakken teruggezet.")}}}
+else if(bid==="t1"){view="play"}else if(bid==="t2"){view="over";sel=null;window.scrollTo(0,0)}
+else if(bid==="t3"){view="hist";sel=null;armed=null;window.scrollTo(0,0)}
+else if(bid==="t5"){view="live";sel=null;window.scrollTo(0,0)}
+else if(bid==="t4"){view="board";sel=null;window.scrollTo(0,0)}
+else if(bid==="k0"){kl=0}else if(bid==="k1"){kl=1}else if(bid==="ku"){CL.pop()}else if(bid==="kw"){CL=[]}
+else if(bid==="sv"){if(!S.length){say("Nog niets om op te slaan.");return}var nm={};P.forEach(function(p){nm[p.id]=p.n});W.push({d:new Date().getTime(),o:opp,s:S,n:nm,ws:WS,bs:BS,e:gespeeld()||null});S=[];WS=[];BS=null;sel=null;kreset();say("Wedstrijd opgeslagen. De stand staat weer op 0-0.")}
+else if(a==="e"){exporteer();return}
+else if(a==="e1"){exporteer(W[mi]);return}
+else if(bid==="ks"){kstart();return}
+else if(bid==="kr"){if(new Date().getTime()-krs<4000){krs=0;b.innerHTML="Klok reset";kreset()}else{krs=new Date().getTime();b.innerHTML="Nogmaals tikken";setTimeout(function(){b.innerHTML="Klok reset"},4000)}return}
+else if(a==="o"){view="match";mi=+id;armed=null;window.scrollTo(0,0)}
+else if(a==="t"){view="hist";window.scrollTo(0,0)}
+else if(a==="x"){if(armed==="w"+id){W.splice(+id,1);armed=null}else armed="w"+id}
+else if(bid==="mg"){manage=!manage;armed=null}
+else if(bid==="add"){var n=$("in").value.replace(/^\s+|\s+$/g,"");if(!n)return;P.push({id:"p"+new Date().getTime()+Math.floor(Math.random()*999),n:n,z:zone(1).length<4?1:zone(2).length<4?2:0});$("in").value=""}
+else if(bid==="onb"){opp=$("on").value.replace(/^\s+|\s+$/g,"")||"Tegenstander"}
+else if(bid==="rs"){if(!rs){rs=true;b.className="arm";b.innerHTML="Tik nogmaals: alles op nul zetten";rt=setTimeout(function(){rs=false;b.className="";b.innerHTML="Alle schoten en doelpunten wissen"},4000);return}
+clearTimeout(rt);rs=false;b.className="";b.innerHTML="Alle schoten en doelpunten wissen";S=[];WS=[];BS=null}
+else return;
+save();render()};
+$("cz").oninput=clubs;
+$("au").onchange=function(){auto=this.checked;save()};
+load();$("on").value=opp;render();
+(function(){var h="",i;for(i=10;i<=35;i+=5)h+='<option>'+i+'</option>';$("kh").innerHTML=h;
+try{K=JSON.parse(localStorage.getItem(KK))||K}catch(e){}if(!K.left&&!K.end&&K.f===0)K.left=duur(0);$("kh").value=K.len;
+$("kh").onchange=function(){K.len=+this.value;if(!K.end&&K.f!==1&&K.f<3)K.left=duur(K.f);kbew();ktoon()};
+document.addEventListener("deviceready",function(){cdv("aan",[!!K.end])},false);ktoon();setInterval(ktik,250)})();
+(function(){try{var oud=JSON.parse(localStorage.getItem(LK));if(oud&&!(oud instanceof Array))L=oud}catch(e){}
+function toon(){$("lb").innerHTML=L.aan?"Live uitzetten":"Live aanzetten"}
+function bewaar(){try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){}lvorig=""}
+L.c="buxddrysmx4mnrjg";bewaar();
+$("lco").innerHTML="Kijklink: <b>https://hkcj1ontop-code.github.io/live-stand-HKC-J1/</b>";
+L.u="https://live-stand-hkc-j1-default-rtdb.europe-west1.firebasedatabase.app";$("lu").value=L.u;$("lu").readOnly=true;$("lk").value=L.k;$("ln").checked=L.n;toon();
+$("ln").onchange=function(){L.n=this.checked;bewaar()};
+$("lb").onclick=function(e){e.stopPropagation();L.k=$("lk").value.trim();
+if(!L.aan&&(L.u.indexOf("https://")!==0||!L.k)){lzeg("De coach moet eerst de geheime sleutel invullen");return}
+L.aan=!L.aan;bewaar();toon();lzeg(L.aan?"Verbinden...":"Uit")};
+function slot(open){$("lin").style.display=open?"block":"none";$("lsl").style.display=open?"none":"block";$("lp").value="";
+$("lpt").innerHTML=L.pin?"Alleen voor de coach. Vul de pincode in.":"Kies eerst een pincode (minstens 4 cijfers)."}
+$("lpb").onclick=function(e){e.stopPropagation();var v=$("lp").value.trim();
+if(!L.pin){if(v.length<4){$("lpt").innerHTML="Te kort: minstens 4 tekens.";return}L.pin=v;bewaar();slot(true)}
+else if(v===L.pin||(L.k&&v===L.k))slot(true);else{slot(false);$("lpt").innerHTML="Pincode klopt niet."}};
+$("ld").onclick=function(e){e.stopPropagation();slot(false)};
+document.addEventListener("click",function(e){if(e.target.id&&/^t[0-9]$/.test(e.target.id))slot(false)},true);
+document.addEventListener("visibilitychange",function(){slot(false)},false);
+document.addEventListener("webkitvisibilitychange",function(){slot(false)},false);
+slot(false);setInterval(lstuur,2000)})();
+</script></body></html>
